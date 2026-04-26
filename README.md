@@ -15,18 +15,6 @@ This implementation covers roughly half of the service:
 - appointment details endpoint and dependency readiness check
 - container-ready local setup
 
-The remaining half can add auth integration, retries/circuit breaking, async messaging, tests, admin workflows and Swarm/Kong descriptors.
-
-## Service role in the project
-
-According to the project document, SmileSchedule should contain:
-
-- an authentication service
-- a business-logic service
-- a database-facing service
-
-This repository folder implements the business-logic layer. It does not store data directly. Instead, it communicates synchronously over HTTP with the existing `database-service`.
-
 ## Environment
 
 Copy `.env.example` to `.env` and adjust values if needed.
