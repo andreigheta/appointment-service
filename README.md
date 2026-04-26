@@ -11,7 +11,8 @@ This implementation covers roughly half of the service:
 - patient lookup before booking
 - slot availability checks before booking
 - appointment creation and cancellation through the persistence service
-- patient-oriented listing and summary endpoints
+- patient-oriented listing, filtered reads and summary endpoints
+- appointment details endpoint and dependency readiness check
 - container-ready local setup
 
 The remaining half can add auth integration, retries/circuit breaking, async messaging, tests, admin workflows and Swarm/Kong descriptors.
@@ -45,8 +46,10 @@ Swagger UI will be available at `http://localhost:8100/docs`.
 ## Main endpoints
 
 - `GET /health`
-- `GET /appointments`
-- `GET /appointments/patient/{patient_id}`
+- `GET /health/ready`
+- `GET /appointments` (supports `patient_id`, `slot_id`, `status`, `created_from`, `created_to`, `limit`, `offset`)
+- `GET /appointments/{appointment_id}`
+- `GET /appointments/patient/{patient_id}` (supports `status`, `limit`, `offset`)
 - `GET /appointments/patient/{patient_id}/summary`
 - `POST /appointments`
 - `PATCH /appointments/{appointment_id}/cancel`
@@ -56,8 +59,11 @@ Swagger UI will be available at `http://localhost:8100/docs`.
 To book an appointment successfully, the target `database-service` must already expose:
 
 - `GET /patients`
+- `GET /patients/{id}`
 - `GET /slots`
+- `GET /slots/{id}`
 - `GET /appointments`
+- `GET /appointments/{id}`
 - `POST /appointments`
 - `PATCH /appointments/{id}/cancel`
 
