@@ -1,7 +1,7 @@
 from datetime import datetime
 from typing import Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
 
 
 AppointmentStatus = Literal["scheduled", "cancelled"]
@@ -20,6 +20,8 @@ class AppointmentRead(BaseModel):
     reason: str
     status: AppointmentStatus
     created_at: datetime
+
+    model_config = ConfigDict(from_attributes=True)
 
 
 class AppointmentCreateResponse(BaseModel):
@@ -42,6 +44,8 @@ class PatientRead(BaseModel):
     phone: str
     created_at: datetime
 
+    model_config = ConfigDict(from_attributes=True)
+
 
 class AvailabilitySlotRead(BaseModel):
     id: int
@@ -51,4 +55,6 @@ class AvailabilitySlotRead(BaseModel):
     is_reserved: bool
     notes: str | None
     created_at: datetime
+
+    model_config = ConfigDict(from_attributes=True)
 

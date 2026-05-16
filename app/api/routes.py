@@ -70,18 +70,6 @@ def list_appointments(
         raise HTTPException(status_code=status.HTTP_503_SERVICE_UNAVAILABLE, detail=str(exc)) from exc
 
 
-@router.get("/appointments/{appointment_id}", response_model=AppointmentRead, tags=["appointments"])
-def get_appointment(appointment_id: int) -> AppointmentRead:
-    try:
-        appointment = db_client.get_appointment(appointment_id)
-        if appointment is None:
-            raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="appointment not found")
-
-        return appointment
-    except DatabaseServiceError as exc:
-        raise HTTPException(status_code=status.HTTP_503_SERVICE_UNAVAILABLE, detail=str(exc)) from exc
-
-
 @router.get("/appointments/patient/{patient_id}", response_model=list[AppointmentRead], tags=["appointments"])
 def list_patient_appointments(
     patient_id: int,
@@ -144,6 +132,18 @@ def get_patient_summary(patient_id: int) -> PatientAppointmentSummary:
             cancelled_count=len(cancelled),
             active_appointments=scheduled,
         )
+    except DatabaseServiceError as exc:
+        raise HTTPException(status_code=status.HTTP_503_SERVICE_UNAVAILABLE, detail=str(exc)) from exc
+
+
+@router.get("/appointments/{appointment_id}", response_model=AppointmentRead, tags=["appointments"])
+def get_appointment(appointment_id: int) -> AppointmentRead:
+    try:
+        appointment = db_client.get_appointment(appointment_id)
+        if appointment is None:
+            raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="appointment not found")
+
+        return appointment
     except DatabaseServiceError as exc:
         raise HTTPException(status_code=status.HTTP_503_SERVICE_UNAVAILABLE, detail=str(exc)) from exc
 
